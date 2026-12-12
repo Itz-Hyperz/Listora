@@ -60,16 +60,21 @@ function parseBumpingUsers(raw) {
     }
 }
 
+/** Can this specific user bump right now? (relies on ready.js hourly wipe) */
+function canUserBump(bumpingusers, userId) {
+    const arr = parseBumpingUsers(bumpingusers);
+    return !arr.some(u => String(u.id) === String(userId));
+}
+
 function lastBumpTime(bumpingusers) {
     const arr = parseBumpingUsers(bumpingusers);
     if (!arr.length) return 0;
     return Math.max(...arr.map(u => Number(u.lastbumped) || 0));
 }
 
+// Keep this for any UI that still uses it
 function canBump(bumpingusers, cooldownMs) {
-    const last = lastBumpTime(bumpingusers);
-    if (!last) return true;
-    return (Date.now() - last) >= (cooldownMs || 3600000);
+    return true; // no longer used for actual permission checks
 }
 
 function managePerm(permissions) {
@@ -153,6 +158,7 @@ module.exports = {
     parseBumpingUsers,
     lastBumpTime,
     canBump,
+    canUserBump,
     managePerm,
     userManageableGuilds,
     queryAsync,
