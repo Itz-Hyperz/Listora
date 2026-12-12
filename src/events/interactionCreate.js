@@ -5,9 +5,9 @@ module.exports = async function(client, con, interaction) {
         let c = interaction.customId || interaction.commandName;
         if (interaction.isCommand()) {
             if(!fs.existsSync(`./src/commands/slash/${c}.js`)) return interaction.reply({ content: "That is no longer a command! Please use `/help` to  view our new commands!", ephemeral: true }).catch(e => {});
-            require(`../commands/slash/${c}.js`).run(client, con, interaction, row[0]);
+            require(`../commands/slash/${c}.js`).run(client, con, interaction);
         } else {
-            require(`../components/${c}.js`)(client, con, interaction, row[0]);
+            require(`../components/${c}.js`)(client, con, interaction);
         };
     } catch(e) {
         if(!e.toString().toLowerCase().includes('unknown interaction')) {
