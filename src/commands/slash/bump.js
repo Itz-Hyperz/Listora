@@ -19,9 +19,10 @@ exports.run = async function(client, con, interaction, data) {
         }
 
         // Check if this user already bumped this hour
-        if (bumpingUsers.some(u => String(u.id) === String(interaction.user.id))) {
+        const existing = bumpingUsers.find(u => String(u.id) === String(interaction.user.id));
+        if (existing) {
             return interaction.editReply({
-                content: `You already bumped this server this hour. Please wait until the next hour to bump again.`,
+                content: `You already bumped this server this hour. Please wait until the next hour to bump again.\n**Your last bump:** <t:${Math.floor(existing.lastbumped / 1000)}:R>`,
                 ephemeral: true
             });
         }
