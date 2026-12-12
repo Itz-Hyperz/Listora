@@ -1,0 +1,74 @@
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@200;300;400&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Custom Styling & Scripts -->
+<link rel="stylesheet" href="/assets/main.css">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.1.1/css/all.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2" crossorigin="anonymous" defer></script>
+
+<style>
+    :root {
+        --accent: <%= config.themeColor || '#1fc4ed' %>;
+        --accent-bright: <%= config.themeColor || '#1fc4ed' %>;
+        --accent-deep: <%= config.themeColor || '#0e9ec2' %>;
+        --accent-glow: <%= (config.themeColor || '#1fc4ed') %>44;
+        --accent-soft: <%= (config.themeColor || '#1fc4ed') %>1f;
+        --accent-muted: <%= (config.themeColor || '#1fc4ed') %>0f;
+        --border: <%= (config.themeColor || '#1fc4ed') %>1f;
+        --border-strong: <%= (config.themeColor || '#1fc4ed') %>47;
+    }
+    .themeColor { color: <%= config.themeColor || '#1fc4ed' %> !important; }
+    .hoverA { color: white !important; transition: color .3s ease-in-out !important; }
+    .hoverA:hover { color: <%= config.themeColor || '#1fc4ed' %> !important; }
+</style>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">
+        <img src="/assets/logo.png" alt="<%= config.website.siteName %>" onerror="this.style.display='none'">
+        <%= config.website.siteSlogan || config.website.siteName || 'Listora' %>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/servers">Servers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/bots">Bots</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/search">Search</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/add">Add</a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" target="_blank" href="https://discord.com/oauth2/authorize?client_id=<%= config.website.oauthId %>&permissions=8&integration_type=0&scope=bot+applications.commands">Our Bot</a>
+            </li>
+          <% if (typeof user !== 'undefined' && user) { %>
+            <li class="nav-item ms-lg-2">
+              <a class="nav-link nav-user" href="/account">
+                <img src="https://cdn.discordapp.com/avatars/<%= user.id %>/<%= user.avatar %>.png?size=64" alt="" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+                <span class="d-none d-lg-inline"><%= user.username %></span>
+              </a>
+            </li>
+          <% } else { %>
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-nav-login" href="/auth/discord">Login</a>
+            </li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+</nav>

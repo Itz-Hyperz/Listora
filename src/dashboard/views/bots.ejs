@@ -1,0 +1,63 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title><%= config.website.siteName %> - Bots</title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+        <meta name="description" content="Browse Discord bots on <%= config.website.siteName %>" />
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Discover</div>
+                    <h1 class="section-title worksans">Bots</h1>
+                    <p class="section-desc"><%= bots.length %> bot<%= bots.length === 1 ? '' : 's' %> listed</p>
+                </div>
+                <a class="btn btn-primary" href="/add/bot"><i class="fa-solid fa-plus me-1"></i> Add Bot</a>
+            </div>
+
+            <form class="toolbar" method="get" action="/bots">
+                <input type="text" name="q" class="form-control search-input" placeholder="Search bots..." value="<%= q || '' %>">
+                <select name="sort" class="form-select" style="max-width:160px;">
+                    <option value="bumps" <%= sort === 'bumps' ? 'selected' : '' %>>Bumps (hour)</option>
+                    <option value="alltime" <%= sort === 'alltime' ? 'selected' : '' %>>Bumps (all time)</option>
+                    <option value="name" <%= sort === 'name' ? 'selected' : '' %>>Name</option>
+                    <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+                </select>
+                <% if (tag) { %><input type="hidden" name="tag" value="<%= tag %>"><% } %>
+                <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+                <% if (q || tag) { %><a class="btn btn-outline-secondary btn-sm" href="/bots">Clear</a><% } %>
+            </form>
+
+            <% if (tags && tags.length) { %>
+            <div class="tag-filter-row">
+                <a class="tag-filter <%= !tag ? 'active' : '' %>" href="/bots?sort=<%= sort %>&q=<%= encodeURIComponent(q||'') %>">All</a>
+                <% tags.forEach(function(t) { %>
+                    <a class="tag-filter <%= tag === t.name ? 'active' : '' %>" href="/bots?tag=<%= encodeURIComponent(t.name) %>&sort=<%= sort %>&q=<%= encodeURIComponent(q||'') %>">
+                        <% if (t.icon) { %><i class="fa-solid <%= t.icon %>"></i> <% } %><%= t.name %>
+                    </a>
+                <% }) %>
+            </div>
+            <% } %>
+
+            <% if (!bots.length) { %>
+                <div class="empty-state">
+                    <i class="fa-solid fa-robot"></i>
+                    <h3>No bots found</h3>
+                    <p>Try a different search or list your bot.</p>
+                    <a class="btn btn-primary" href="/add/bot">Add a Bot</a>
+                </div>
+            <% } else { %>
+                <div class="listing-grid">
+                    <% bots.forEach(function(b) { %>
+                        <%- include('_card', { item: b, type: 'bot' }) %>
+                    <% }) %>
+                </div>
+            <% } %>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

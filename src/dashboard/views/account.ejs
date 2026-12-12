@@ -1,0 +1,58 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Account - <%= config.website.siteName %></title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Profile</div>
+                    <h1 class="section-title worksans">My Account</h1>
+                    <p class="section-desc">
+                        Signed in as <strong><%= user.username %>#<%= user.discriminator || '0' %></strong>
+                        &middot; <code><%= user.id %></code>
+                    </p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <% if (isStaff) { %><a class="btn btn-primary btn-sm" href="/staff">Staff Panel</a><% } %>
+                    <% if (apikeys && apikeys.length) { %><a class="btn btn-outline-primary btn-sm" href="/apikeys">API Keys</a><% } %>
+                    <a class="btn btn-outline-secondary btn-sm" href="/logout">Logout</a>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-header">
+                    <h2 class="section-title worksans">My Servers</h2>
+                    <a class="btn btn-outline-primary btn-sm" href="/add/server">Add Server</a>
+                </div>
+                <% if (!myServers || !myServers.length) { %>
+                    <div class="empty-state"><p>You have not listed any servers yet.</p></div>
+                <% } else { %>
+                    <div class="listing-grid">
+                        <% myServers.forEach(function(s) { %><%- include('_card', { item: s, type: 'server' }) %><% }) %>
+                    </div>
+                <% } %>
+            </div>
+
+            <div class="section-block">
+                <div class="section-header">
+                    <h2 class="section-title worksans">My Bots</h2>
+                    <a class="btn btn-outline-primary btn-sm" href="/add/bot">Add Bot</a>
+                </div>
+                <% if (!myBots || !myBots.length) { %>
+                    <div class="empty-state"><p>You have not listed any bots yet.</p></div>
+                <% } else { %>
+                    <div class="listing-grid">
+                        <% myBots.forEach(function(b) { %><%- include('_card', { item: b, type: 'bot' }) %><% }) %>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

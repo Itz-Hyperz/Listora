@@ -1,0 +1,149 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Staff - <%= config.website.siteName %></title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Admin</div>
+                    <h1 class="section-title worksans">Staff Panel</h1>
+                </div>
+            </div>
+
+            <% if (config.botOwners && config.botOwners.includes(currentUserId)) { %>
+            <div class="section-block">
+                <h2 class="section-title worksans mb-3">API Keys</h2>
+                <form method="post" action="/backend/create/apikey" class="d-flex flex-wrap gap-2 mb-3">
+                    <input type="text" class="form-control" style="max-width:240px;" name="userid" placeholder="User ID" required>
+                    <button type="submit" class="btn btn-primary btn-sm">Create Key</button>
+                </form>
+                <div class="customDiv">
+                    <table class="table table-bordered">
+                        <thead><tr><th>User ID</th><th>Key</th><th>Uses</th><th></th></tr></thead>
+                        <tbody>
+                            <% (apikeys || []).forEach(function(k) { %>
+                            <tr>
+                                <td><code><%= k.userid %></code></td>
+                                <td class="blurme"><code><%= k.apikey %></code></td>
+                                <td><%= k.recentuses %>/<%= config.website.maxApiKeyUsageHourly %></td>
+                                <td class="text-end"><a class="btn btn-outline-danger btn-sm" href="/backend/apikeys/remove/<%= k.apikey %>">Delete</a></td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <% } %>
+
+            <div class="section-block">
+                <h2 class="section-title worksans mb-3">Servers</h2>
+                <div class="customDiv">
+                    <table class="table table-bordered">
+                        <thead><tr><th>Name</th><th>Bumps</th><th>Flags</th><th></th></tr></thead>
+                        <tbody>
+                            <% (servers || []).forEach(function(s) { %>
+                            <tr>
+                                <td><a href="/server/<%= s.id %>"><%= s.name %></a></td>
+                                <td><%= s.bumps %> / <%= s.bumpsalltime %></td>
+                                <td>
+                                    <% if (s.featured) { %><span class="badge-pill badge-featured">Featured</span><% } %>
+                                    <% if (s.sponsored) { %><span class="badge-pill badge-sponsored">Sponsored</span><% } %>
+                                </td>
+                                <td class="text-end">
+                                    <form method="post" action="/backend/staff/feature/server/<%= s.id %>" style="display:inline;"><button class="btn btn-outline-secondary btn-sm">Feature</button></form>
+                                    <form method="post" action="/backend/staff/sponsor/server/<%= s.id %>" style="display:inline;"><button class="btn btn-outline-secondary btn-sm">Sponsor</button></form>
+                                    <a class="btn btn-outline-primary btn-sm" href="/edit/server/<%= s.id %>">Edit</a>
+                                    <form method="post" action="/backend/staff/delete/server/<%= s.id %>" style="display:inline;" onsubmit="return confirm('Delete?');"><button class="btn btn-outline-danger btn-sm">Delete</button></form>
+                                </td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <h2 class="section-title worksans mb-3">Bots</h2>
+                <div class="customDiv">
+                    <table class="table table-bordered">
+                        <thead><tr><th>Name</th><th>Bumps</th><th>Flags</th><th></th></tr></thead>
+                        <tbody>
+                            <% (bots || []).forEach(function(b) { %>
+                            <tr>
+                                <td><a href="/bot/<%= b.id %>"><%= b.name %></a></td>
+                                <td><%= b.bumps %> / <%= b.bumpsalltime %></td>
+                                <td>
+                                    <% if (b.featured) { %><span class="badge-pill badge-featured">Featured</span><% } %>
+                                    <% if (b.sponsored) { %><span class="badge-pill badge-sponsored">Sponsored</span><% } %>
+                                </td>
+                                <td class="text-end">
+                                    <form method="post" action="/backend/staff/feature/bot/<%= b.id %>" style="display:inline;"><button class="btn btn-outline-secondary btn-sm">Feature</button></form>
+                                    <form method="post" action="/backend/staff/sponsor/bot/<%= b.id %>" style="display:inline;"><button class="btn btn-outline-secondary btn-sm">Sponsor</button></form>
+                                    <a class="btn btn-outline-primary btn-sm" href="/edit/bot/<%= b.id %>">Edit</a>
+                                    <form method="post" action="/backend/staff/delete/bot/<%= b.id %>" style="display:inline;" onsubmit="return confirm('Delete?');"><button class="btn btn-outline-danger btn-sm">Delete</button></form>
+                                </td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <h2 class="section-title worksans mb-3">Tags</h2>
+                <form method="post" action="/backend/staff/tag" class="d-flex flex-wrap gap-2 mb-3">
+                    <input type="text" class="form-control" style="max-width:180px;" name="name" placeholder="Tag name" required>
+                    <input type="text" class="form-control" style="max-width:140px;" name="icon" placeholder="fa-tag">
+                    <button type="submit" class="btn btn-primary btn-sm">Add Tag</button>
+                </form>
+                <div class="tag-filter-row">
+                    <% (tags || []).forEach(function(t) { %>
+                        <span class="tag-filter">
+                            <% if (t.icon) { %><i class="fa-solid <%= t.icon %>"></i> <% } %><%= t.name %>
+                            <a href="/backend/staff/tag/remove/<%= t.uniqueid %>" style="margin-left:0.35rem;color:var(--danger);">&times;</a>
+                        </span>
+                    <% }) %>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <h2 class="section-title worksans mb-3">Blacklist</h2>
+                <form method="post" action="/backend/staff/blacklist" class="row g-2 mb-3">
+                    <div class="col-md-2"><input class="form-control" name="uniqueid" placeholder="ID" required></div>
+                    <div class="col-md-2">
+                        <select class="form-select" name="type">
+                            <option value="1">User</option>
+                            <option value="2">Server</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2"><input class="form-control" name="name" placeholder="Name"></div>
+                    <div class="col-md-3"><input class="form-control" name="reason" placeholder="Reason"></div>
+                    <div class="col-md-2"><input class="form-control" name="evidenceurl" placeholder="Evidence URL"></div>
+                    <div class="col-md-1"><button class="btn btn-primary w-100" type="submit">Add</button></div>
+                </form>
+                <div class="customDiv">
+                    <table class="table table-bordered">
+                        <thead><tr><th>ID</th><th>Type</th><th>Name</th><th>Reason</th></tr></thead>
+                        <tbody>
+                            <% (bans || []).forEach(function(b) { %>
+                            <tr>
+                                <td><code><%= b.uniqueid %></code></td>
+                                <td><%= b.type == 1 ? 'User' : 'Server' %></td>
+                                <td><%= b.name %></td>
+                                <td><%= b.reason %></td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

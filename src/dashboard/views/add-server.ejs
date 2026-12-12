@@ -1,0 +1,81 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Add Server - <%= config.website.siteName %></title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Submit</div>
+                    <h1 class="section-title worksans">Add Server</h1>
+                </div>
+                <a class="btn btn-outline-secondary btn-sm" href="/add">Back</a>
+            </div>
+
+            <% if (error) { %><div class="alert-listora danger mb-3"><%= error %></div><% } %>
+
+            <div class="form-panel">
+                <% if (!available || !available.length) { %>
+                    <div class="empty-state">
+                        <i class="fa-solid fa-server"></i>
+                        <h3>No eligible servers</h3>
+                        <p>You need Manage Server permission on a guild that is not already listed. Try logging out and back in to refresh your guilds.</p>
+                        <a class="btn btn-outline-primary" href="/logout">Re-login</a>
+                    </div>
+                <% } else { %>
+                <form method="post" action="/add/server">
+                    <div class="mb-3">
+                        <label class="form-label">Select Server</label>
+                        <div class="guild-picker" id="guildPicker">
+                            <% available.forEach(function(g) { %>
+                            <label class="guild-option">
+                                <input type="radio" name="guildid" value="<%= g.id %>" style="display:none;" required>
+                                <img src="<%= g.icon ? 'https://cdn.discordapp.com/icons/' + g.id + '/' + g.icon + '.png?size=64' : 'https://cdn.discordapp.com/embed/avatars/0.png' %>" alt="">
+                                <span><%= g.name %></span>
+                            </label>
+                            <% }) %>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" name="description" required minlength="10" maxlength="1000" placeholder="Tell people what your server is about..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Invite URL</label>
+                        <input type="url" class="form-control" name="inviteurl" required placeholder="https://discord.gg/...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Website (optional)</label>
+                        <input type="url" class="form-control" name="website" placeholder="https://...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tags (comma-separated, max 8)</label>
+                        <input type="text" class="form-control" name="tags" placeholder="gaming, community, social">
+                        <% if (tags && tags.length) { %>
+                        <div class="form-text mt-1">Suggested:
+                            <% tags.forEach(function(t) { %><span class="tag" style="cursor:default;"><%= t.name %></span> <% }) %>
+                        </div>
+                        <% } %>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Server</button>
+                </form>
+                <script>
+                    document.querySelectorAll('.guild-option').forEach(function(el) {
+                        el.addEventListener('click', function() {
+                            document.querySelectorAll('.guild-option').forEach(function(o) { o.classList.remove('selected'); });
+                            el.classList.add('selected');
+                            el.querySelector('input').checked = true;
+                        });
+                    });
+                </script>
+                <% } %>
+            </div>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

@@ -1,0 +1,37 @@
+<%
+  const isBot = (typeof type !== 'undefined' ? type : item.type) === 'bot';
+  const href = isBot ? '/bot/' + item.id : '/server/' + item.id;
+  const invite = item.inviteurl || '#';
+  const avatar = item.previewUrl || item.guildpreview || item.botpreview || 'https://cdn.discordapp.com/embed/avatars/0.png';
+  const cardClass = 'listing-card' + (item.featured ? ' featured' : '') + (item.sponsored ? ' sponsored' : '');
+%>
+<a href="<%= href %>" class="<%= cardClass %>" style="text-decoration:none;color:inherit;">
+    <div class="card-badges">
+        <% if (item.featured) { %><span class="badge-pill badge-featured">Featured</span><% } %>
+        <% if (item.sponsored) { %><span class="badge-pill badge-sponsored">Sponsored</span><% } %>
+    </div>
+    <div class="card-top">
+        <img class="card-avatar <%= isBot ? 'rounded-bot' : '' %>" src="<%= avatar %>" alt="" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+        <div class="card-meta">
+            <h3><%= item.name %></h3>
+            <div class="card-bumps">
+                <i class="fa-solid fa-arrow-up"></i>
+                <%= Number(item.bumps || 0).toLocaleString() %> this hour
+                &middot;
+                <%= Number(item.bumpsalltime || 0).toLocaleString() %> total
+            </div>
+        </div>
+    </div>
+    <p class="card-desc"><%= item.description || 'No description provided.' %></p>
+    <% if (item.tagsList && item.tagsList.length) { %>
+    <div class="card-tags">
+        <% item.tagsList.slice(0, 4).forEach(function(t) { %>
+            <span class="tag"><%= t %></span>
+        <% }) %>
+    </div>
+    <% } %>
+    <div class="card-actions">
+        <span class="btn btn-invite btn-sm" onclick="event.preventDefault(); event.stopPropagation(); window.open('<%= invite %>','_blank')"><%= isBot ? 'Invite' : 'Join' %></span>
+        <span class="btn btn-outline-secondary btn-sm">View</span>
+    </div>
+</a>

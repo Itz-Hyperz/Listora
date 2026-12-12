@@ -1,0 +1,66 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Edit <%= bot.name %> - <%= config.website.siteName %></title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Manage</div>
+                    <h1 class="section-title worksans">Edit Bot</h1>
+                </div>
+                <a class="btn btn-outline-secondary btn-sm" href="/bot/<%= bot.id %>">Cancel</a>
+            </div>
+            <% if (error) { %><div class="alert-listora danger mb-3"><%= error %></div><% } %>
+            <div class="form-panel">
+                <form method="post" action="/edit/bot/<%= bot.id %>">
+                    <div class="mb-3">
+                        <label class="form-label">Bot Name</label>
+                        <input type="text" class="form-control" name="botname" value="<%= bot.name %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Avatar URL</label>
+                        <input type="url" class="form-control" name="botpreview" value="<%= bot.botpreview || bot.previewUrl || '' %>">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" name="description" required minlength="10" maxlength="1000"><%= bot.description || '' %></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Invite URL</label>
+                        <input type="url" class="form-control" name="inviteurl" value="<%= bot.inviteurl || '' %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Website</label>
+                        <input type="url" class="form-control" name="website" value="<%= bot.website || '' %>">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tags (comma-separated)</label>
+                        <input type="text" class="form-control" name="tags" value="<%= (bot.tagsList || []).join(', ') %>">
+                    </div>
+                    <% if (isStaff) { %>
+                    <div class="mb-3 form-check">
+                        <input class="form-check-input" type="checkbox" name="featured" id="featured" <%= bot.featured ? 'checked' : '' %>>
+                        <label class="form-check-label" for="featured">Featured</label>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input class="form-check-input" type="checkbox" name="sponsored" id="sponsored" <%= bot.sponsored ? 'checked' : '' %>>
+                        <label class="form-check-label" for="sponsored">Sponsored</label>
+                    </div>
+                    <% } %>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+                <hr class="my-4" style="border-color:var(--border-subtle);">
+                <form method="post" action="/delete/bot/<%= bot.id %>" onsubmit="return confirm('Delete this bot listing permanently?');">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete Listing</button>
+                </form>
+            </div>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

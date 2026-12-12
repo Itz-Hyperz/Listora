@@ -1,0 +1,123 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title><%= config.website.siteName %> - Discover Discord Servers & Bots</title>
+        <meta property="og:title" content="<%= config.website.siteName %>" />
+        <link rel="icon" href="/assets/logo.png">
+        <meta property="og:image" content="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+        <meta name="description" content="<%= config.website.siteDescription %>" />
+        <meta property="og:type" content="website" />
+        <meta property="og:description" content="<%= config.website.siteDescription %>" />
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+
+        <div class="page-wrap">
+            <div class="hero">
+                <h1 class="hero-title worksans"><%= config.website.siteName %></h1>
+                <p class="hero-desc"><%= config.website.siteDescription %></p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="/servers"><i class="fa-solid fa-server me-1"></i> Browse Servers</a>
+                    <a class="btn btn-outline-primary" href="/bots"><i class="fa-solid fa-robot me-1"></i> Browse Bots</a>
+                    <a class="btn btn-outline-secondary" href="/add"><i class="fa-solid fa-plus me-1"></i> Add Listing</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="num"><%= Number(serverCount).toLocaleString() %></div>
+                        <div class="label">Servers</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num"><%= Number(botCount).toLocaleString() %></div>
+                        <div class="label">Bots</div>
+                    </div>
+                </div>
+            </div>
+
+            <% if (featuredServers && featuredServers.length) { %>
+            <div class="section-block">
+                <div class="section-header">
+                    <div>
+                        <div class="section-label">Spotlight</div>
+                        <h2 class="section-title worksans">Featured Servers</h2>
+                    </div>
+                    <a class="btn btn-outline-secondary btn-sm" href="/servers">View all</a>
+                </div>
+                <div class="listing-grid">
+                    <% featuredServers.forEach(function(s) { %>
+                        <%- include('_card', { item: s, type: 'server' }) %>
+                    <% }) %>
+                </div>
+            </div>
+            <% } %>
+
+            <% if (featuredBots && featuredBots.length) { %>
+            <div class="section-block">
+                <div class="section-header">
+                    <div>
+                        <div class="section-label">Spotlight</div>
+                        <h2 class="section-title worksans">Featured Bots</h2>
+                    </div>
+                    <a class="btn btn-outline-secondary btn-sm" href="/bots">View all</a>
+                </div>
+                <div class="listing-grid">
+                    <% featuredBots.forEach(function(b) { %>
+                        <%- include('_card', { item: b, type: 'bot' }) %>
+                    <% }) %>
+                </div>
+            </div>
+            <% } %>
+
+            <div class="section-block">
+                <div class="section-header">
+                    <div>
+                        <div class="section-label">Trending</div>
+                        <h2 class="section-title worksans">Top Servers</h2>
+                    </div>
+                    <a class="btn btn-outline-secondary btn-sm" href="/servers">View all</a>
+                </div>
+                <% if (!topServers || !topServers.length) { %>
+                    <div class="empty-state">
+                        <i class="fa-solid fa-server"></i>
+                        <h3>No servers listed yet</h3>
+                        <p>Be the first to add your community.</p>
+                        <a class="btn btn-primary" href="/add/server">Add a Server</a>
+                    </div>
+                <% } else { %>
+                    <div class="listing-grid">
+                        <% topServers.forEach(function(s) { %>
+                            <%- include('_card', { item: s, type: 'server' }) %>
+                        <% }) %>
+                    </div>
+                <% } %>
+            </div>
+
+            <div class="section-block">
+                <div class="section-header">
+                    <div>
+                        <div class="section-label">Trending</div>
+                        <h2 class="section-title worksans">Top Bots</h2>
+                    </div>
+                    <a class="btn btn-outline-secondary btn-sm" href="/bots">View all</a>
+                </div>
+                <% if (!topBots || !topBots.length) { %>
+                    <div class="empty-state">
+                        <i class="fa-solid fa-robot"></i>
+                        <h3>No bots listed yet</h3>
+                        <p>List your bot and reach more communities.</p>
+                        <a class="btn btn-primary" href="/add/bot">Add a Bot</a>
+                    </div>
+                <% } else { %>
+                    <div class="listing-grid">
+                        <% topBots.forEach(function(b) { %>
+                            <%- include('_card', { item: b, type: 'bot' }) %>
+                        <% }) %>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

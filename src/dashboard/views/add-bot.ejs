@@ -1,0 +1,62 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Add Bot - <%= config.website.siteName %></title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Submit</div>
+                    <h1 class="section-title worksans">Add Bot</h1>
+                </div>
+                <a class="btn btn-outline-secondary btn-sm" href="/add">Back</a>
+            </div>
+            <% if (error) { %><div class="alert-listora danger mb-3"><%= error %></div><% } %>
+            <div class="form-panel">
+                <form method="post" action="/add/bot">
+                    <div class="mb-3">
+                        <label class="form-label">Bot Application ID</label>
+                        <input type="text" class="form-control" name="botid" required pattern="\d{15,20}" placeholder="123456789012345678">
+                        <div class="form-text">Found in the Discord Developer Portal under your application.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Bot Name</label>
+                        <input type="text" class="form-control" name="botname" required minlength="2" maxlength="100" placeholder="My Awesome Bot">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Avatar URL (optional)</label>
+                        <input type="url" class="form-control" name="botpreview" placeholder="https://cdn.discordapp.com/avatars/...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" name="description" required minlength="10" maxlength="1000" placeholder="What does your bot do?"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Invite URL</label>
+                        <input type="url" class="form-control" name="inviteurl" required placeholder="https://discord.com/oauth2/authorize?...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Website (optional)</label>
+                        <input type="url" class="form-control" name="website" placeholder="https://...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tags (comma-separated, max 8)</label>
+                        <input type="text" class="form-control" name="tags" placeholder="moderation, fun, utility">
+                        <% if (tags && tags.length) { %>
+                        <div class="form-text mt-1">Suggested:
+                            <% tags.forEach(function(t) { %><span class="tag" style="cursor:default;"><%= t.name %></span> <% }) %>
+                        </div>
+                        <% } %>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Bot</button>
+                </form>
+            </div>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

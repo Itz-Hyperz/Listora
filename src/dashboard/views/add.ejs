@@ -1,0 +1,36 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Add Listing - <%= config.website.siteName %></title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Submit</div>
+                    <h1 class="section-title worksans">Add a Listing</h1>
+                    <p class="section-desc">List a server you manage or a bot you own.</p>
+                </div>
+            </div>
+            <div class="listing-grid" style="max-width:700px;margin:0 auto;">
+                <a href="/add/server" class="listing-card" style="text-decoration:none;color:inherit;text-align:center;padding:2rem;">
+                    <i class="fa-solid fa-server" style="font-size:2rem;color:var(--accent);margin-bottom:0.75rem;"></i>
+                    <h3 class="worksans">Add Server</h3>
+                    <p class="card-desc" style="-webkit-line-clamp:none;">List a Discord server you have Manage Server permissions on.</p>
+                    <span class="btn btn-primary btn-sm">Continue</span>
+                </a>
+                <a href="/add/bot" class="listing-card" style="text-decoration:none;color:inherit;text-align:center;padding:2rem;">
+                    <i class="fa-solid fa-robot" style="font-size:2rem;color:var(--accent);margin-bottom:0.75rem;"></i>
+                    <h3 class="worksans">Add Bot</h3>
+                    <p class="card-desc" style="-webkit-line-clamp:none;">List a Discord bot application you own or manage.</p>
+                    <span class="btn btn-primary btn-sm">Continue</span>
+                </a>
+            </div>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

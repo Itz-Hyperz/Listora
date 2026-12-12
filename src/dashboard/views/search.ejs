@@ -1,0 +1,52 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Search - <%= config.website.siteName %></title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Find</div>
+                    <h1 class="section-title worksans">Search</h1>
+                </div>
+            </div>
+            <form class="toolbar" method="get" action="/search">
+                <input type="text" name="q" class="form-control search-input" style="max-width:100% !important;flex:1;" placeholder="Search servers and bots..." value="<%= q || '' %>" autofocus>
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+
+            <% if (!q) { %>
+                <div class="empty-state">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>Search the directory</h3>
+                    <p>Find servers and bots by name, description, tags, or ID.</p>
+                </div>
+            <% } else { %>
+                <div class="section-block">
+                    <h2 class="section-title worksans mb-3">Servers (<%= servers.length %>)</h2>
+                    <% if (!servers.length) { %><p class="section-desc">No servers matched.</p>
+                    <% } else { %>
+                    <div class="listing-grid">
+                        <% servers.forEach(function(s) { %><%- include('_card', { item: s, type: 'server' }) %><% }) %>
+                    </div>
+                    <% } %>
+                </div>
+                <div class="section-block">
+                    <h2 class="section-title worksans mb-3">Bots (<%= bots.length %>)</h2>
+                    <% if (!bots.length) { %><p class="section-desc">No bots matched.</p>
+                    <% } else { %>
+                    <div class="listing-grid">
+                        <% bots.forEach(function(b) { %><%- include('_card', { item: b, type: 'bot' }) %><% }) %>
+                    </div>
+                    <% } %>
+                </div>
+            <% } %>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

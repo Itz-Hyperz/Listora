@@ -1,0 +1,22 @@
+<footer id="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <strong><%= config.website.siteFooter || config.website.siteName || 'Listora' %></strong>
+            <span>Server &amp; Bot Discovery</span>
+        </div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/servers">Servers</a>
+            <a href="/bots">Bots</a>
+            <a href="/search">Search</a>
+            <a href="/add">Add Listing</a>
+            <a href="/api">API</a>
+            <a href="/account">Account</a>
+        </div>
+    </div>
+    <div class="footer-copy">
+        Copyright &copy; <%= new Date().getFullYear() %>
+        <a class="hoverA" href="/"><%= config.website.siteFooter || config.website.siteName || 'Listora' %></a>
+        &mdash; All rights reserved.
+    </div>
+</footer>

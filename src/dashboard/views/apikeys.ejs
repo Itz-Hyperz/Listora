@@ -1,0 +1,35 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>API Keys - <%= config.website.siteName %></title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Developers</div>
+                    <h1 class="section-title worksans">Your API Keys</h1>
+                </div>
+                <a class="btn btn-outline-secondary btn-sm" href="/account">Back</a>
+            </div>
+            <div class="customDiv">
+                <table class="table table-bordered">
+                    <thead><tr><th>Key</th><th>Recent Uses</th></tr></thead>
+                    <tbody>
+                        <% (apikeys || []).forEach(function(k) { %>
+                        <tr>
+                            <td class="blurme"><code><%= k.apikey %></code></td>
+                            <td><%= k.recentuses %>/<%= config.website.maxApiKeyUsageHourly %></td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

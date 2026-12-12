@@ -1,0 +1,64 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title><%= server.name %> - <%= config.website.siteName %></title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+        <meta name="description" content="<%= (server.description || '').slice(0, 160) %>" />
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <% if (query && query.bumped) { %>
+                <div class="alert-listora success mb-3"><i class="fa-solid fa-check me-1"></i> Server bumped successfully!</div>
+            <% } %>
+            <% if (query && query.err === 'cooldown') { %>
+                <div class="alert-listora danger mb-3"><i class="fa-solid fa-clock me-1"></i> This server was bumped recently. Please wait before bumping again.</div>
+            <% } %>
+
+            <div class="detail-header">
+                <img class="detail-avatar" src="<%= server.previewUrl || 'https://cdn.discordapp.com/embed/avatars/0.png' %>" alt="" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+                <div class="detail-info">
+                    <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
+                        <h1 class="worksans mb-0"><%= server.name %></h1>
+                        <% if (server.featured) { %><span class="badge-pill badge-featured">Featured</span><% } %>
+                        <% if (server.sponsored) { %><span class="badge-pill badge-sponsored">Sponsored</span><% } %>
+                    </div>
+                    <div class="detail-stats">
+                        <span><i class="fa-solid fa-arrow-up"></i> <%= Number(server.bumps||0).toLocaleString() %> bumps (hour)</span>
+                        <span><i class="fa-solid fa-chart-line"></i> <%= Number(server.bumpsalltime||0).toLocaleString() %> all time</span>
+                        <span><i class="fa-solid fa-fingerprint"></i> <code><%= server.id %></code></span>
+                    </div>
+                    <% if (server.tagsList && server.tagsList.length) { %>
+                    <div class="card-tags mb-2">
+                        <% server.tagsList.forEach(function(t) { %><span class="tag"><%= t %></span><% }) %>
+                    </div>
+                    <% } %>
+                    <div class="detail-actions">
+                        <a class="btn btn-invite" href="<%= server.inviteurl %>" target="_blank" rel="noopener"><i class="fa-brands fa-discord me-1"></i> Join Server</a>
+                        <% if (typeof user !== 'undefined' && user) { %>
+                            <form method="post" action="/bump/server/<%= server.id %>" style="display:inline;">
+                                <button type="submit" class="btn btn-bump" <%= server.canBumpNow ? '' : 'disabled' %>>
+                                    <i class="fa-solid fa-arrow-up me-1"></i> Bump
+                                </button>
+                            </form>
+                        <% } else { %>
+                            <a class="btn btn-bump" href="/auth/discord"><i class="fa-solid fa-arrow-up me-1"></i> Login to Bump</a>
+                        <% } %>
+                        <% if (server.website) { %><a class="btn btn-outline-secondary" href="<%= server.website %>" target="_blank">Website</a><% } %>
+                        <% if (isOwner || isStaff) { %>
+                            <a class="btn btn-outline-primary" href="/edit/server/<%= server.id %>">Edit</a>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-body">
+                <h2 class="worksans">About</h2>
+                <p><%= server.description || 'No description provided.' %></p>
+            </div>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>

@@ -1,0 +1,64 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Edit <%= server.name %> - <%= config.website.siteName %></title>
+        <link rel="icon" href="/assets/logo.png">
+        <meta name="theme-color" content="<%= config.themeColor %>">
+    </head>
+    <body>
+        <%- include('_header', { config: config, user: typeof user !== 'undefined' ? user : null }) %>
+        <div class="page-wrap">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Manage</div>
+                    <h1 class="section-title worksans">Edit Server</h1>
+                </div>
+                <a class="btn btn-outline-secondary btn-sm" href="/server/<%= server.id %>">Cancel</a>
+            </div>
+            <% if (error) { %><div class="alert-listora danger mb-3"><%= error %></div><% } %>
+            <div class="form-panel">
+                <form method="post" action="/edit/server/<%= server.id %>">
+                    <div class="mb-3">
+                        <label class="form-label">Server Name</label>
+                        <input type="text" class="form-control" name="guildname" value="<%= server.name %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" name="description" required minlength="10" maxlength="1000"><%= server.description || '' %></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Invite URL</label>
+                        <input type="url" class="form-control" name="inviteurl" value="<%= server.inviteurl || '' %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Website</label>
+                        <input type="url" class="form-control" name="website" value="<%= server.website || '' %>">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tags (comma-separated)</label>
+                        <input type="text" class="form-control" name="tags" value="<%= (server.tagsList || []).join(', ') %>">
+                    </div>
+                    <% if (isStaff) { %>
+                    <div class="mb-3 form-check">
+                        <input class="form-check-input" type="checkbox" name="featured" id="featured" <%= server.featured ? 'checked' : '' %>>
+                        <label class="form-check-label" for="featured">Featured</label>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input class="form-check-input" type="checkbox" name="sponsored" id="sponsored" <%= server.sponsored ? 'checked' : '' %>>
+                        <label class="form-check-label" for="sponsored">Sponsored</label>
+                    </div>
+                    <% } %>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+                <hr class="my-4" style="border-color:var(--border-subtle);">
+                <form method="post" action="/delete/server/<%= server.id %>" onsubmit="return confirm('Delete this server listing permanently?');">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete Listing</button>
+                </form>
+            </div>
+        </div>
+        <%- include('_footer', { config: config }) %>
+    </body>
+</html>
