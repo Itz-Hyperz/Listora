@@ -424,17 +424,26 @@ module.exports = async function(client, con, app) {
     });
 
     // BUMP
+
     app.post('/bump/server/:id', backend.checkAuth, async function(req, res) {
         try {
             const user = getUser(req);
             const id = await client.utils.sanitize(req.params.id);
             const rows = await queryAsync('SELECT * FROM guilds WHERE guildid = ?', [id]);
             if (!rows[0]) return res.redirect('/servers');
-            if (!canBump(rows[0].bumpingusers, 3600000)) return res.redirect('/server/' + id + '?err=cooldown');
+
+            if (!backend.canUserBump(rows[0].bumpingusers, user.id)) {
+                return res.redirect('/server/' + id + '?err=cooldown');
+            }
+
             const now = Date.now();
-            let bumpingUsers = parseBumpingUsers(rows[0].bumpingusers);
+            let bumpingUsers = backend.parseBumpingUsers(rows[0].bumpingusers);
             bumpingUsers.push({ id: user.id, lastbumped: now });
-            await queryAsync('UPDATE guilds SET bumps = bumps + 1, bumpsalltime = bumpsalltime + 1, bumpingusers = ? WHERE guildid = ?', [JSON.stringify(bumpingUsers), id]);
+
+            await queryAsync(
+                'UPDATE guilds SET bumps = bumps + 1, bumpsalltime = bumpsalltime + 1, bumpingusers = ? WHERE guildid = ?',
+                [JSON.stringify(bumpingUsers), id]
+            );
             return res.redirect('/server/' + id + '?bumped=1');
         } catch (e) {
             if (client.utils?.error) client.utils.error(client, e);
@@ -448,17 +457,61 @@ module.exports = async function(client, con, app) {
             const id = await client.utils.sanitize(req.params.id);
             const rows = await queryAsync('SELECT * FROM bots WHERE botid = ?', [id]);
             if (!rows[0]) return res.redirect('/bots');
-            if (!canBump(rows[0].bumpingusers, 3600000)) return res.redirect('/bot/' + id + '?err=cooldown');
+
+            if (!backend.canUserBump(rows[0].bumpingusers, user.id)) {
+                return res.redirect('/bot/' + id + '?err=cooldown');
+            }
+
             const now = Date.now();
-            let bumpingUsers = parseBumpingUsers(rows[0].bumpingusers);
+            let bumpingUsers = backend.parseBumpingUsers(rows[0].bumpingusers);
             bumpingUsers.push({ id: user.id, lastbumped: now });
-            await queryAsync('UPDATE bots SET bumps = bumps + 1, bumpsalltime = bumpsalltime + 1, bumpingusers = ? WHERE botid = ?', [JSON.stringify(bumpingUsers), id]);
+
+            await queryAsync(
+                'UPDATE bots SET bumps = bumps + 1, bumpsalltime = bumpsalltime + 1, bumpingusers = ? WHERE botid = ?',
+                [JSON.stringify(bumpingUsers), id]
+            );
             return res.redirect('/bot/' + id + '?bumped=1');
         } catch (e) {
             if (client.utils?.error) client.utils.error(client, e);
             return res.redirect('/bots');
         }
     });
+
+    // app.post('/bump/server/:id', backend.checkAuth, async function(req, res) {
+    //     try {
+    //         const user = getUser(req);
+    //         const id = await client.utils.sanitize(req.params.id);
+    //         const rows = await queryAsync('SELECT * FROM guilds WHERE guildid = ?', [id]);
+    //         if (!rows[0]) return res.redirect('/servers');
+    //         if (!canBump(rows[0].bumpingusers, 3600000)) return res.redirect('/server/' + id + '?err=cooldown');
+    //         const now = Date.now();
+    //         let bumpingUsers = parseBumpingUsers(rows[0].bumpingusers);
+    //         bumpingUsers.push({ id: user.id, lastbumped: now });
+    //         await queryAsync('UPDATE guilds SET bumps = bumps + 1, bumpsalltime = bumpsalltime + 1, bumpingusers = ? WHERE guildid = ?', [JSON.stringify(bumpingUsers), id]);
+    //         return res.redirect('/server/' + id + '?bumped=1');
+    //     } catch (e) {
+    //         if (client.utils?.error) client.utils.error(client, e);
+    //         return res.redirect('/servers');
+    //     }
+    // });
+
+    // app.post('/bump/bot/:id', backend.checkAuth, async function(req, res) {
+    //     try {
+    //         const user = getUser(req);
+    //         const id = await client.utils.sanitize(req.params.id);
+    //         const rows = await queryAsync('SELECT * FROM bots WHERE botid = ?', [id]);
+    //         if (!rows[0]) return res.redirect('/bots');
+    //         if (!canBump(rows[0].bumpingusers, 3600000)) return res.redirect('/bot/' + id + '?err=cooldown');
+    //         const now = Date.now();
+    //         let bumpingUsers = parseBumpingUsers(rows[0].bumpingusers);
+    //         bumpingUsers.push({ id: user.id, lastbumped: now });
+    //         await queryAsync('UPDATE bots SET bumps = bumps + 1, bumpsalltime = bumpsalltime + 1, bumpingusers = ? WHERE botid = ?', [JSON.stringify(bumpingUsers), id]);
+    //         return res.redirect('/bot/' + id + '?bumped=1');
+    //     } catch (e) {
+    //         if (client.utils?.error) client.utils.error(client, e);
+    //         return res.redirect('/bots');
+    //     }
+    // });
 
     // ACCOUNT
     app.get('/account', backend.checkAuth, async function(req, res) {
