@@ -16,6 +16,7 @@ const _config = {
     user: 'root', // The username for your SQL Server
     password: '', // The password for of the user for your SQL Server
     database: 'listora', // The database designated for the bot
+    charset: 'utf8mb4' // Leave this alone
   },
 
   website: {
